@@ -20,4 +20,3 @@ npm run lint     # ESLint
 - `public/` – favicony, manifest, `robots.txt`, `sitemap.xml`, `_redirects` (SPA na Netlify)
 
 Formularz kontaktowy wysyła dane przez [FormSubmit](https://formsubmit.co) (endpoint AJAX).
-Przy dodawaniu nowej podstrony dopisz ją też do `public/sitemap.xml`.
