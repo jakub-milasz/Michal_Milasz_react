@@ -85,7 +85,7 @@ export default function Contact() {
             <p><strong>Telefon: </strong><a href="tel:+48783273664">783 273 664</a></p>
             <p><strong>E-mail: </strong><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
             <p><strong>NIP: </strong>8692008386</p>
-            <p><strong><u>Adres</u></strong><br />ul. Miodowa 26 lok. 1.4<br />31-055 Kraków</p>
+            <p><strong><u>Adres</u></strong><br />ul. Jana Kasprowicza 12/4<br />31-523 Kraków</p>
             <p><strong><u>Filia Kancelarii</u></strong><br />ul. Piłkarska 25<br />32-800 Brzesko (Bucze)</p>
             <a className="privacy-policy-link" href="/polityka-prywatnosci" target="_blank" rel="noopener noreferrer">Polityka Prywatności</a>
           </div>
