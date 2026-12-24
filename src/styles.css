@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400&display=swap');
-
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 8vh;
@@ -32,7 +30,8 @@ html {
   --black: #000000;
   --gray: #f3f0ee;
   --text-color: #333;
-  font-family: 'Garamond';
+  /* Garamond if installed, otherwise the self-hosted EB Garamond (see main.jsx) */
+  font-family: 'Garamond', 'EB Garamond', serif;
   scroll-behavior: smooth;
 }
 
@@ -45,18 +44,13 @@ html {
   }
 }
 
+/* Animated with transform (GPU) instead of background-size to avoid constant repaints */
 @keyframes heroMove {
-  0% {
-    background-size: 110%;
-    background-position: center;
+  0%, 100% {
+    transform: scale(1.1);
   }
   50% {
-    background-size: 115%;
-    background-position: center top;
-  }
-  100% {
-    background-size: 110%;
-    background-position: center;
+    transform: scale(1.15) translateY(2.5%);
   }
 }
 
@@ -70,11 +64,11 @@ body {
   position: sticky;
   top: 0;
   z-index: 9999;
-  height: 5vh;
+  min-height: 5vh;
   
   background-image: 
     linear-gradient(to bottom, rgba(26, 26, 26, 0.95), rgba(0, 0, 0, 1)),
-    url("https://www.transparenttextures.com/patterns/stardust.png");
+    url("img/stardust.png");
   
   border-top: 3px solid;
   border-bottom: 2px solid;
@@ -102,11 +96,6 @@ body {
 .nav-item:nth-child(3) {
   white-space: nowrap;
 }
-
-/* main {
-  text-wrap: pretty;
-  scroll-margin-top: 8vh;
-} */
 
 .nav-item a {
   text-decoration: none;
@@ -146,7 +135,7 @@ body {
   bottom: 0;
   background: 
     linear-gradient(to bottom, var(--black) 0%, rgba(0,0,0,0.7) 40%, rgba(0,0,0,0.7) 60%, var(--black) 100%),
-    url('img/tlo.png') no-repeat center center;
+    url('img/tlo.webp') no-repeat center center;
   background-size: cover;
   
   /* Efekt rozmazania */
@@ -215,8 +204,14 @@ h2 {
   font-size: 18px;
 }
 
-.strona-glowna b {
+.strona-glowna b,
+.strona-glowna .header-with-line {
   font-size: 1.4rem;
+}
+
+.strona-glowna .header-with-line,
+.o-mnie-heading {
+  margin: 0;
 }
 
 .row {
@@ -229,18 +224,21 @@ h2 {
   flex: 0 1 45%;
 }
 
-/* .home-col ul li {
-  display: inline-block;
-} */
-
 .moving-background {
   position: relative;
+  isolation: isolate;
   height: 100vh;
-  background-image: url("img/zdj.png");
-  background-size: 110%;
-  background-position: center;
-  animation: heroMove 32s ease-in-out infinite;
   overflow: hidden;
+}
+
+.moving-background::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("img/zdj.webp") center / cover no-repeat;
+  animation: heroMove 32s ease-in-out infinite;
+  will-change: transform;
 }
 
 .moving-background::after {
@@ -268,6 +266,22 @@ h2 {
   display: block;
   color: var(--text-color);
   text-decoration: none;
+}
+
+.policy-section-title {
+  display: block;
+}
+
+/* 404 */
+.not-found {
+  width: 80%;
+  margin: 0 auto;
+  padding: 2rem 0;
+  text-align: center;
+}
+
+.not-found a {
+  color: var(--gold-dark);
 }
 
 /* Tiles css */
@@ -363,10 +377,6 @@ main {
   letter-spacing: 0.5px;
 }
 
-.bankowe-list-ul {
-  list-style-type: disc;
-}
-
 /* Strona główna */
 .strona-glowna, .bankowe, .spadek, .cywilne, .przesyl, .gospodarcze, .ofe,.privacy-policy {
   width: 80%;
@@ -409,7 +419,7 @@ main {
 
 .o-mnie img {
   width: 20%;
-  height: 80%;
+  height: auto;
   margin-top: 1em;
 }
 
@@ -550,45 +560,40 @@ button:hover {
   background-color: #9f893c;
 }
 
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.honeypot {
+  display: none;
+}
+
+.form-status {
+  min-height: 1.5em;
+  margin: 15px 0 0;
+  color: var(--text-color);
+  font-size: 15px;
+  text-align: center;
+}
+
+.form-status a {
+  color: var(--gold-dark);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
 u {
   text-decoration-color: var(--gold);
   text-underline-offset: 10px;
   text-decoration-thickness: 1px;
 }
 
-.home-background {
-  background:
-    radial-gradient(
-      circle at 20% 20%,
-      rgba(255, 250, 250, 0.95) 10%,
-      rgba(169, 149, 72, 0.5) 95%,
-      rgba(169, 149, 72, 0.5) 100%
-    );
-  /* padding: 6rem 0; */
-}
 
-.o-mnie-background {
-  background:
-    radial-gradient(
-      circle at 20% 20%,
-      rgba(255, 250, 250, 0.95) 10%,
-      rgba(169, 149, 72, 0.5) 95%,
-      rgba(169, 149, 72, 0.5) 100%
-    );
-  /* padding: 6rem 0; */
-}
-
-.spec-background {
-  background:
-    radial-gradient(
-      circle at 20% 20%,
-      rgba(255, 250, 250, 0.95) 10%,
-      rgba(169, 149, 72, 0.5) 100%
-    );
-  /* padding: 6rem 0; */
-}
-
-/* Stopka */
 
 .footer {
   text-align: center;
@@ -601,6 +606,7 @@ u {
 .footer-image {
   display: block;
   width: 60%;
+  height: auto;
   margin: 0 auto;
 }
 
@@ -638,40 +644,6 @@ u {
   );
 }
 
-/* Klasa tylko do podkreślenia tekstu */
-.underline-text {
-  display: inline-block;
-  padding-bottom: 5px;
-  background-image: linear-gradient(
-    to right, 
-    transparent, 
-    #c7c4c4 5%, 
-    #c7c4c4 95%, 
-    transparent
-  );
-  background-repeat: no-repeat;
-  background-size: 100% 1px;
-  background-position: bottom;
-}
-
-.underline-paragraph {
-  text-decoration: none;
-  background-image: linear-gradient(
-    to right, 
-    transparent, 
-    #c7c4c4 5%, 
-    #c7c4c4 95%, 
-    transparent
-  );
-  
-  background-repeat: no-repeat;
-  background-size: 100% 1px;
-  
-  background-position: bottom center; 
-  padding-bottom: 20px;
-  
-  margin-bottom: 20px; 
-}
 
 @media only screen and (max-width: 950px) {
   html {
@@ -708,7 +680,7 @@ u {
   }
 
   .nav-item a {
-    padding: 0 10px;
+    padding: 10px;
     font-size: 0.7rem;
     flex: 1;
     text-align: center;
@@ -750,8 +722,29 @@ u {
   }
 
   /* Pojedyncze strony */
-  main{
+  main {
     font-size: 1rem;
+  }
+
+  /* Justified text creates large gaps on narrow screens */
+  main,
+  .o-mnie {
+    text-align: left;
+  }
+
+  /* O mnie */
+  .o-mnie {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .o-mnie img {
+    width: 60%;
+    max-width: 300px;
+  }
+
+  .text {
+    width: 100%;
   }
 
   .benefits-list li {
@@ -780,3 +773,19 @@ u {
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .moving-background::before,
+  .hero-title,
+  .hero-subtitle {
+    animation: none;
+    opacity: 1;
+  }
+
+  .tile {
+    transition: none;
+  }
+}

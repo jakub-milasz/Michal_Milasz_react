@@ -1,24 +1,14 @@
-import Header from "../components/Header";
-import Tiles from "../components/Tiles";
-import Contact from "../components/Contact";
-import { useEffect, useRef } from "react";
-
+import usePageMeta from "../hooks/usePageMeta";
 
 export default function Spadek() {
-  const mainRef = useRef(null);
-  
-    useEffect(() => {
-      if (mainRef.current) {
-        mainRef.current.scrollIntoView({ 
-          behavior: 'smooth', 
-          block: 'start' 
-        });
-      }
-    }, []);
+  usePageMeta(
+    "Prawo spadkowe",
+    "Stwierdzenie nabycia spadku, odrzucenie spadku, zachowek, dział spadku, testamenty. Adwokat Michał Milasz, Kraków."
+  );
+
   return (
     <>
-     <Header/>
-      <main ref={mainRef}>
+      <main>
         <div className="spadek">
           <h2>Sprawy spadkowe</h2>
           <h3 className="suptitle">Bezpieczeństwo prawne i wsparcie w trudnym czasie</h3>
@@ -69,8 +59,6 @@ export default function Spadek() {
           </p>
         </div>
       </main>
-      <Tiles />
-      <Contact />
     </>
   );
 }

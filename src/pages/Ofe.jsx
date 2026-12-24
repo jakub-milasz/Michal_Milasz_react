@@ -1,24 +1,14 @@
-import Header from "../components/Header";
-import Tiles from "../components/Tiles";
-import Contact from "../components/Contact";
-import { useEffect, useRef } from "react";
-
+import usePageMeta from "../hooks/usePageMeta";
 
 export default function Ofe() {
-  const mainRef = useRef(null);
-  
-    useEffect(() => {
-      if (mainRef.current) {
-        mainRef.current.scrollIntoView({ 
-          behavior: 'smooth', 
-          block: 'start' 
-        });
-      }
-    }, []);
+  usePageMeta(
+    "Zwrot środków z OFE",
+    "Odzyskanie środków z OFE przekazanych do ZUS po śmierci bliskiej osoby. Adwokat Michał Milasz, Kraków."
+  );
+
   return (
     <>
-      <Header />
-      <main ref={mainRef}>
+      <main>
         <div className="ofe">
           <h2>Zwrot środków z OFE przekazanych do ZUS</h2>
           <h3 className="suptitle">Pieniądze Twoich bliskich nie przepadły</h3>
@@ -45,7 +35,7 @@ export default function Ofe() {
                 podlegają <b>dziedziczeniu</b> w przypadku śmierci ubezpieczonego.
                 Mimo jasnych przepisów, procedura odzyskiwania tych funduszy przez spadkobierców lub
                 osoby uposażone bywa skomplikowana. ZUS nie zawsze z urzędu informuje uprawnionych
-                o możliwości wypłaty, a procedury biurokratyczne oraz niejasne terminy przedawnienia
+                o&nbsp;możliwości wypłaty, a procedury biurokratyczne oraz niejasne terminy przedawnienia
                 często skutkują odmową wypłaty należnych pieniędzy.
               </p>
               <h3 className="header-with-line"><span>Dlaczego warto działać?</span></h3>
@@ -53,7 +43,7 @@ export default function Ofe() {
                 Środki z OFE przekazane na subkonto w ZUS to realny majątek, który wypracowali Twoi
                 bliscy. Często są to kwoty rzędu kilkudziesięciu tysięcy złotych, które niesłusznie pozostają
 
-                w dyspozycji organu rentowego. Przeciętna wypłata wynosi ok. 29 000 złotych.
+                w dyspozycji organu rentowego. Przeciętna wypłata wynosi ok. 29&nbsp;000 złotych.
                 Skomplikowany język decyzji administracyjnych nie powinien być przeszkodą w
                 dochodzeniu swojej własności.
               </p>
@@ -85,8 +75,6 @@ export default function Ofe() {
           </p>
         </div>
       </main>
-      <Tiles />
-      <Contact />
     </>
   );
 }

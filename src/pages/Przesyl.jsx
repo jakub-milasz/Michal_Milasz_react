@@ -1,23 +1,14 @@
-import Header from "../components/Header";
-import Tiles from "../components/Tiles";
-import Contact from "../components/Contact";
-import { useEffect, useRef } from "react";
+import usePageMeta from "../hooks/usePageMeta";
 
 export default function Przesyl() {
-  const mainRef = useRef(null);
-  
-    useEffect(() => {
-      if (mainRef.current) {
-        mainRef.current.scrollIntoView({ 
-          behavior: 'smooth', 
-          block: 'start' 
-        });
-      }
-    }, []);
+  usePageMeta(
+    "Odszkodowania za przesył",
+    "Wynagrodzenie za bezumowne korzystanie z gruntu i ustanowienie służebności przesyłu. Adwokat Michał Milasz, Kraków."
+  );
+
   return (
     <>
-      <Header />
-      <main ref={mainRef}>
+      <main>
         <div className="przesyl">
           <h2>Infrastruktura przesyłowa na Twoim gruncie</h2>
           <h3 className="suptitle">Zadbaj o należne wynagrodzenie</h3>
@@ -65,8 +56,6 @@ export default function Przesyl() {
           </p>
         </div>
       </main>   
-      <Tiles />
-      <Contact />
     </>
   );
 }

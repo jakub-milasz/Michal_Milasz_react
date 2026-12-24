@@ -1,24 +1,14 @@
-import Header from "../components/Header";
-import Tiles from "../components/Tiles";
-import Contact from "../components/Contact";
-import { useEffect, useRef } from "react";
-
+import usePageMeta from "../hooks/usePageMeta";
 
 export default function Gospodarcze() {
-  const mainRef = useRef(null);
-  
-    useEffect(() => {
-      if (mainRef.current) {
-        mainRef.current.scrollIntoView({ 
-          behavior: 'smooth', 
-          block: 'start' 
-        });
-      }
-    }, []);
+  usePageMeta(
+    "Prawo gospodarcze",
+    "Obsługa prawna firm: umowy, RODO, e-commerce, zakładanie działalności i reprezentacja w sporach gospodarczych. Adwokat Michał Milasz, Kraków."
+  );
+
   return (
     <>
-      <Header />
-      <main ref={mainRef}>
+      <main>
         <div className="gospodarcze">
           <h2>Kompleksowe wsparcie prawne dla biznesu</h2>
           <h3 className="suptitle">Od startu po rozwój</h3>
@@ -71,8 +61,6 @@ export default function Gospodarcze() {
           <p>Zapraszamy do kontaktu – powierz prawne aspekty swojego biznesu profesjonalistom.</p>
         </div>
       </main>
-      <Tiles />
-      <Contact />
     </>
   );
 }

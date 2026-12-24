@@ -1,13 +1,23 @@
-# Michal Milasz page
+# Kancelaria Adwokacka Michał Milasz – strona internetowa
 
-This is a page that I created for the lawyer. It contains the most important information about the lawyer and his offer. The page is responsive and has a simple design. The project was developed using React.
+Strona wizytówka kancelarii adwokackiej (React + Vite, React Router).
 
+## Uruchomienie
 
-# React + Vite
+```bash
+npm install
+npm run dev      # serwer deweloperski
+npm run build    # build produkcyjny do dist/
+npm run preview  # podgląd buildu
+npm run lint     # ESLint
+```
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Struktura
 
-Currently, two official plugins are available:
+- `src/components/Layout.jsx` – wspólny układ podstron (menu, hero, specjalizacje, kontakt, baner cookies)
+- `src/pages/` – podstrony; każda ustawia tytuł i opis przez `usePageMeta`
+- `src/utils/orphanFixer.js` – twarde spacje po jednoliterowych wyrazach (typografia)
+- `public/` – favicony, manifest, `robots.txt`, `sitemap.xml`, `_redirects` (SPA na Netlify)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Formularz kontaktowy wysyła dane przez [FormSubmit](https://formsubmit.co) (endpoint AJAX).
+Przy dodawaniu nowej podstrony dopisz ją też do `public/sitemap.xml`.

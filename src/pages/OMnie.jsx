@@ -1,28 +1,18 @@
-import Header from "../components/Header";
-import Contact from "../components/Contact";
-import Tiles from "../components/Tiles";
-import profilowe from "../img/profilowe.jpg";
-import { useEffect, useRef } from "react";
+import usePageMeta from "../hooks/usePageMeta";
+import profilowe from "../img/profilowe.webp";
 
 export default function OMnie() {
-  const mainRef = useRef(null);
+  usePageMeta(
+    "O mnie",
+    "Adwokat Michał Milasz – absolwent prawa UJ, praktyka w sprawach cywilnych i gospodarczych. Kancelaria w Krakowie i Brzesku."
+  );
 
-  useEffect(() => {
-    if (mainRef.current) {
-      mainRef.current.scrollIntoView({ 
-        behavior: 'smooth', 
-        block: 'start' 
-      });
-    }
-  }, []);
   return (
-    <>
-      <Header />
-      <main ref={mainRef}>
+      <main>
         <div className="o-mnie">
-          <img src={profilowe} alt="Zdjęcie profilowe" />
+          <img src={profilowe} alt="Adwokat Michał Milasz" width="600" height="800" />
           <div className="text">
-            <b className="o-mnie-heading header-with-line"><span>Wykształcenie</span></b>
+            <h2 className="o-mnie-heading header-with-line"><span>Wykształcenie</span></h2>
             <p>
               Jestem adwokatem oraz absolwentem prawa Uniwersytetu Jagiellońskiego. Swoją pracę magisterską, tworzoną pod okiem prof. Mirosława Steca, obroniłem w Katedrze Prawa Gospodarczego.
             </p>
@@ -38,14 +28,14 @@ export default function OMnie() {
               Z.&nbsp;Ćwiąkalski, J.&nbsp;Górski sp.k., w której odbywałem również
               praktyki.
             </p>
-            <b className="o-mnie-heading header-with-line"><span>Doświadczenie</span></b>
+            <h2 className="o-mnie-heading header-with-line"><span>Doświadczenie</span></h2>
             <p>
               Moja praktyka zawodowa koncentruje się wokół szeroko pojętego prawa cywilnego. Nie jestem teoretykiem – doświadczenie buduję na sali sądowej i w codziennej pracy z dokumentacją prawną. W dotychczasowej karierze sporządziłem tysiące pism procesowych i opinii prawnych, co pozwala mi precyzyjnie formułować argumenty i przewidywać ruchy strony przeciwnej. Setki razy reprezentowałem Klientów przed sądami, skutecznie walcząc o ich interesy w skomplikowanych sporach cywilnych i gospodarczych.
             </p>
             <p>
               Równolegle od 5 lat sprawuję nadzór merytoryczny nad działami prawnymi spółek kapitałowych. Odpowiedzialność ta nauczyła mnie łączyć rygorystyczne wymogi prawne z realiami prowadzenia biznesu. Dzięki temu moi Klienci otrzymują wsparcie, które jest nie tylko zgodne z literą prawa, ale przede wszystkim skuteczne i użyteczne biznesowo.
             </p>
-            <b className="o-mnie-heading header-with-line"><span>Pozostałe informacje o mnie</span></b>
+            <h2 className="o-mnie-heading header-with-line"><span>Pozostałe informacje o mnie</span></h2>
             <ul>
               <li>
                 Stypendysta Rektora Uniwersytetu Jagiellońskiego dla najlepszych
@@ -60,8 +50,5 @@ export default function OMnie() {
           </div>
         </div>
       </main>
-      <Tiles />
-      <Contact />
-    </>
   );
 }

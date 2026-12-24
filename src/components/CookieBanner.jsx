@@ -1,4 +1,3 @@
-import React, { useState, useEffect } from 'react';
 import CookieConsent from 'react-cookie-consent';
 
 export default function CookieBanner() {

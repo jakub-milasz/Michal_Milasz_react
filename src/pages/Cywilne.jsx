@@ -1,23 +1,14 @@
-import Header from "../components/Header";
-import Contact from "../components/Contact";
-import Tiles from "../components/Tiles";
-import { useEffect, useRef } from "react";
+import usePageMeta from "../hooks/usePageMeta";
 
 export default function Cywilne() {
-  const mainRef = useRef(null);
+  usePageMeta(
+    "Prawo cywilne",
+    "Nieruchomości, zasiedzenie, prawa konsumenta, rozwody, odszkodowania, zadośćuczynienia i ochrona dóbr osobistych. Adwokat Michał Milasz, Kraków."
+  );
 
-  useEffect(() => {
-    if (mainRef.current) {
-      mainRef.current.scrollIntoView({ 
-        behavior: 'smooth', 
-        block: 'start' 
-      });
-    }
-  }, []);
   return (
     <>
-      <Header />
-      <main ref={mainRef}>
+      <main>
         <div className="cywilne">
           <h2>Prawo Cywilne</h2>
           <h3 className="suptitle">Wszechstronna pomoc w sprawach codziennych i majątkowych</h3>
@@ -66,8 +57,6 @@ export default function Cywilne() {
           </p>
         </div>
       </main>
-      <Tiles />
-      <Contact />
     </>
   );
 }

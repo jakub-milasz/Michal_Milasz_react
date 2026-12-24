@@ -1,24 +1,14 @@
-import Header from "../components/Header";
-import Tiles from "../components/Tiles";
-import Contact from "../components/Contact";
-import { useEffect, useRef } from "react";
-
+import usePageMeta from "../hooks/usePageMeta";
 
 export default function Bankowe() {
-  const mainRef = useRef(null);
-  
-    useEffect(() => {
-      if (mainRef.current) {
-        mainRef.current.scrollIntoView({ 
-          behavior: 'smooth', 
-          block: 'start' 
-        });
-      }
-    }, []);
+  usePageMeta(
+    "Kredyty frankowe, pożyczki i nakazy zapłaty",
+    "Sprawy frankowe (kredyty czynne i spłacone), klauzule abuzywne w pożyczkach i kredytach konsumenckich, sprzeciw od nakazu zapłaty. Adwokat Michał Milasz, Kraków."
+  );
+
   return (
     <>
-      <Header />
-      <main ref={mainRef}>
+      <main>
         <div className="bankowe">
           <h2>Spory z bankami i ochrona dłużników</h2>
           <h3 className="suptitle">Odzyskaj pieniądze i spokój</h3>
@@ -45,7 +35,7 @@ export default function Bankowe() {
               <h3 className="header-with-line"><span>Pożyczki i kredyty konsumenckie</span></h3>
               <p>
                 Analizujemy również umowy kredytów gotówkowych i tzw. „chwilówek” pod kątem <b>klauzul abuzywnych</b>. Często zdarza się, że pożyczkodawcy naliczają rażąco wygórowane <b>prowizje</b> oraz inne pozaodsetkowe koszty kredytu, drastycznie zawyżając rzeczywiste
-                zadłużenie. W takich sytuacjach dążymy do odzyskania nadpłaconych kwot.
+                zadłużenie. W&nbsp;takich sytuacjach dążymy do odzyskania nadpłaconych kwot.
               </p>
               <h3 className="header-with-line"><span>Nakaz zapłaty – skuteczna obrona</span></h3>
               <p>
@@ -62,8 +52,6 @@ export default function Bankowe() {
           </p>
         </div>
       </main>
-      <Tiles />
-      <Contact />
     </>
   );
 }
