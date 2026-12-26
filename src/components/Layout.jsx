@@ -3,18 +3,15 @@ import { Outlet, useLocation } from 'react-router-dom';
 import Header from './Header';
 import Tiles from './Tiles';
 import Contact from './Contact';
+import Footer from './Footer';
 import CookieBanner from './CookieBanner';
 
 export default function Layout() {
   const { pathname } = useLocation();
 
-  // On the home page start at the top; on subpages scroll past the hero to the content.
+  // Every page starts with its own title, so always open it from the top.
   useEffect(() => {
-    if (pathname === '/') {
-      window.scrollTo({ top: 0 });
-    } else {
-      document.querySelector('main')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }, [pathname]);
 
   return (
@@ -23,6 +20,7 @@ export default function Layout() {
       <Outlet />
       <Tiles />
       <Contact />
+      <Footer />
       <CookieBanner />
     </>
   );

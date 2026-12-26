@@ -15,8 +15,10 @@ export default function CookieBanner() {
 
 const styles = {
   banner: {
-    backgroundColor: '#252525',
+    backgroundColor: '#1b222c',
     color: '#fff',
+    fontFamily: 'var(--sans)',
+    fontSize: '14px',
     zIndex: 1000,
     display: 'flex',
     alignItems: 'center',
@@ -32,8 +34,8 @@ const styles = {
 
   button: {
     backgroundColor: '#c5a059',
-    color: '#000',
-    borderRadius: '4px',
+    color: '#11161d',
+    borderRadius: '2px',
     margin: '0',
     padding: '8px 20px',
   }

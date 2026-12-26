@@ -1,3 +1,4 @@
+import PageHero from "../components/PageHero";
 import usePageMeta from "../hooks/usePageMeta";
 
 export default function Gospodarcze() {
@@ -8,57 +9,56 @@ export default function Gospodarcze() {
 
   return (
     <>
+      <PageHero title="Kompleksowe wsparcie prawne dla biznesu" subtitle="Od startu po rozwój" />
       <main>
-        <div className="gospodarcze">
-          <h2>Kompleksowe wsparcie prawne dla biznesu</h2>
-          <h3 className="suptitle">Od startu po rozwój</h3>
+        <div className="page">
           <p>
             Prowadzenie firmy w gąszczu dynamicznie zmieniających się przepisów wymaga solidnego
-            zaplecza merytorycznego. Nasza Kancelaria od kilku lat jest zaufanym partnerem dla
+            zaplecza merytorycznego. Moja Kancelaria od kilku lat jest zaufanym partnerem dla
             podmiotów gospodarczych, zapewniając bezpieczeństwo prawne i stabilność niezbędną do
-            rozwoju przedsiębiorstwa. Oferujemy kompleksową obsługę, dostosowaną zarówno do
+            rozwoju przedsiębiorstwa. Oferuję kompleksową obsługę, dostosowaną zarówno do
             potrzeb doświadczonych firm, jak i osób dopiero wkraczających na rynek.
           </p>
           <div className="row">
             <div className="col">
-              <h3 className="header-with-line"><span>Bezpieczeństwo umów i dokumentacji (RODO, E-commerce)</span></h3>
+              <h2 className="section-title">Bezpieczeństwo umów i dokumentacji (RODO, E-commerce)</h2>
               <p>
-                Fundamentem naszej działalności jest doradztwo w zakresie bieżącego funkcjonowania
-                firmy. Doskonale wiemy, że dobrze skonstruowany kontrakt to podstawa udanej współpracy,
-                dlatego przeprowadzamy szczegółową <b>analizę zawieranych umów</b>, eliminując ryzyka i
+                Fundamentem mojej działalności jest doradztwo w zakresie bieżącego funkcjonowania
+                firmy. Doskonale wiem, że dobrze skonstruowany kontrakt to podstawa udanej współpracy,
+                dlatego przeprowadzam szczegółową <b>analizę zawieranych umów</b>, eliminując ryzyka i
                 niekorzystne klauzule.
               </p>
               <p>
-                Wspieramy przedsiębiorców w spełnianiu wymogów formalnych – tworzymy i wdrażamy <b>regulaminy</b> świadczenia usług, <b>polityki prywatności</b> oraz pełną dokumentację z zakresu
+                Wspieram przedsiębiorców w spełnianiu wymogów formalnych – tworzę i wdrażam <b>regulaminy</b> świadczenia usług, <b>polityki prywatności</b> oraz pełną dokumentację z zakresu
                 ochrony danych osobowych <b>(RODO)</b> i plików cookies. Gdy pojawiają się zatory płatnicze,
-                działamy stanowczo – zajmujemy się skuteczną <b>windykacją należności</b> od nierzetelnych
-                kontrahentów, dbając o płynność finansową naszych Klientów.
+                działam stanowczo – zajmuję się skuteczną <b>windykacją należności</b> od nierzetelnych
+                kontrahentów, dbając o płynność finansową swoich Klientów.
               </p>
             </div>
             <div className="col">
-              <h3 className="header-with-line"><span>Wsparcie na starcie – zakładanie działalności</span></h3>
+              <h2 className="section-title">Wsparcie na starcie – zakładanie działalności</h2>
               <p>
-                Ze szczególną uwagą podchodzimy do osób planujących założenie własnego biznesu.
-                Pomagamy podjąć kluczowe decyzje na samym początku drogi. Udzielamy wsparcia
+                Ze szczególną uwagą podchodzę do osób planujących założenie własnego biznesu.
+                Pomagam podjąć kluczowe decyzje na samym początku drogi. Udzielam wsparcia
                 merytorycznego przy wyborze <b>formy opodatkowania</b> najlepiej dopasowanej do specyfiki
-                planowanej działalności. Analizujemy możliwości optymalizacji kosztów, wskazując, kiedy
+                planowanej działalności. Analizuję możliwości optymalizacji kosztów, wskazując, kiedy
                 warto skorzystać z preferencyjnych składek ZUS, takich jak <b>„ulga na start”</b> czy <b>„mały
                 ZUS”</b>.
               </p>
               <p>
-                Przeprowadzamy Klienta przez proces formalny – pomagamy we właściwym zgłoszeniu
-                działalności w <b>CEIDG</b>, a w przypadku większych przedsięwzięć kompleksowo zajmujemy
+                Przeprowadzam Klienta przez proces formalny – pomagam we właściwym zgłoszeniu
+                działalności w <b>CEIDG</b>, a w przypadku większych przedsięwzięć kompleksowo zajmuję
                 się procedurą <b>zakładania i rejestracji spółek</b> prawa handlowego.
               </p>
             </div>
           </div>
-          <h3 className="header-with-line"><span>Reprezentacja sądowa</span></h3>
+          <h2 className="section-title">Reprezentacja sądowa</h2>
           <p>
-            Jesteśmy z naszymi Klientami także w sytuacjach konfliktowych. Kiedy negocjacje nie
-            przynoszą rezultatu, zapewniamy profesjonalną <b>reprezentację firm w sporach sądowych</b>,
+            Jestem ze swoimi Klientami także w sytuacjach konfliktowych. Kiedy negocjacje nie
+            przynoszą rezultatu, zapewniam profesjonalną <b>reprezentację firm w sporach sądowych</b>,
             broniąc interesów przedsiębiorstwa na każdym etapie postępowania.
           </p>
-          <p>Zapraszamy do kontaktu – powierz prawne aspekty swojego biznesu profesjonalistom.</p>
+          <p>Zapraszam do kontaktu – powierz prawne aspekty swojego biznesu profesjonaliście.</p>
         </div>
       </main>
     </>

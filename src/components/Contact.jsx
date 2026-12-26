@@ -1,5 +1,4 @@
 import { useState } from "react";
-import stopka from "../img/stopka.webp";
 
 const EMAIL = "michal.milasz@adwokatura.pl";
 const FORM_ENDPOINT = `https://formsubmit.co/ajax/${EMAIL}`;
@@ -30,11 +29,28 @@ export default function Contact() {
   };
 
   return (
-    <div className="heading" id="kontakt">
-      <h2 className="heading-text">Kontakt</h2>
-      <div className="contact-and-form">
-        <div className="form-container">
-          <h2>Formularz kontaktowy</h2>
+    <section className="contact" id="kontakt">
+      <div className="wrap contact-grid">
+        <div className="contact-info">
+          <h2 className="block-title">Kontakt</h2>
+          <p>Zapraszam do kontaktu oraz umówienia spotkania w Kancelarii.</p>
+          <p className="contact-direct">
+            <a href="tel:+48783273664">783 273 664</a><br />
+            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          </p>
+          <div className="offices">
+            <div>
+              <h3>Kancelaria w Krakowie</h3>
+              <p>ul. Jana Kasprowicza 12/4<br />31-523 Kraków</p>
+            </div>
+            <div>
+              <h3>Filia Kancelarii</h3>
+              <p>ul. Piłkarska 25<br />32-800 Brzesko (Bucze)</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3 className="form-title">Formularz kontaktowy</h3>
           <form onSubmit={handleSubmit}>
             <input type="hidden" name="_subject" value="Nowa wiadomość ze strony michalmilasz.pl" />
             <input type="hidden" name="_template" value="table" />
@@ -43,26 +59,26 @@ export default function Contact() {
 
             <div className="form-group">
               <div>
-                <label htmlFor="fname">Imię:</label>
+                <label htmlFor="fname">Imię</label>
                 <input type="text" id="fname" name="fname" autoComplete="given-name" required />
               </div>
               <div>
-                <label htmlFor="lname">Nazwisko:</label>
+                <label htmlFor="lname">Nazwisko</label>
                 <input type="text" id="lname" name="lname" autoComplete="family-name" required />
               </div>
             </div>
             <div className="form-group">
               <div>
-                <label htmlFor="phone">Numer telefonu:</label>
+                <label htmlFor="phone">Numer telefonu</label>
                 <input type="tel" id="phone" name="phone" pattern="[0-9+ ]+" autoComplete="tel" required />
               </div>
               <div>
-                <label htmlFor="email">Email:</label>
+                <label htmlFor="email">Email</label>
                 <input type="email" id="email" name="email" autoComplete="email" required />
               </div>
             </div>
 
-            <label htmlFor="message">Wiadomość:</label>
+            <label htmlFor="message">Wiadomość</label>
             <textarea id="message" name="message" required></textarea>
             <div className="acceptance">
               <input type="checkbox" id="consent" name="consent" value="tak" required />
@@ -72,26 +88,14 @@ export default function Contact() {
               {status === "sending" ? "Wysyłanie..." : "Wyślij"}
             </button>
             <p className="form-status" role="status" aria-live="polite">
-              {status === "sent" && "Dziękujemy! Wiadomość została wysłana – odpowiemy najszybciej, jak to możliwe."}
+              {status === "sent" && "Dziękuję! Wiadomość została wysłana – odpowiem najszybciej, jak to możliwe."}
               {status === "error" && (
                 <>Nie udało się wysłać wiadomości. Spróbuj ponownie lub napisz bezpośrednio na <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</>
               )}
             </p>
           </form>
         </div>
-        <div className="contact-info">
-          <img src={stopka} alt="Kancelaria Adwokacka Michał Milasz" className="footer-image" width="770" height="324" loading="lazy" />
-          <div className="contact-details">
-            <p><strong>Telefon: </strong><a href="tel:+48783273664">783 273 664</a></p>
-            <p><strong>E-mail: </strong><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
-            <p><strong>NIP: </strong>8692008386</p>
-            <p><strong><u>Adres</u></strong><br />ul. Jana Kasprowicza 12/4<br />31-523 Kraków</p>
-            <p><strong><u>Filia Kancelarii</u></strong><br />ul. Piłkarska 25<br />32-800 Brzesko (Bucze)</p>
-            <a className="privacy-policy-link" href="/polityka-prywatnosci" target="_blank" rel="noopener noreferrer">Polityka Prywatności</a>
-          </div>
-        </div>
       </div>
-      <footer className="footer"> &copy; {new Date().getFullYear()} Jakub Milasz. Wszelkie prawa zastrzeżone. </footer>
-    </div>
+    </section>
   );
 }

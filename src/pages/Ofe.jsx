@@ -1,3 +1,4 @@
+import PageHero from "../components/PageHero";
 import usePageMeta from "../hooks/usePageMeta";
 
 export default function Ofe() {
@@ -8,10 +9,9 @@ export default function Ofe() {
 
   return (
     <>
+      <PageHero title="Zwrot środków z OFE przekazanych do ZUS" subtitle="Pieniądze Twoich bliskich nie przepadły" />
       <main>
-        <div className="ofe">
-          <h2>Zwrot środków z OFE przekazanych do ZUS</h2>
-          <h3 className="suptitle">Pieniądze Twoich bliskich nie przepadły</h3>
+        <div className="page">
           <p>
             Jeżeli Twój bliski był członkiem Otwartego Funduszu Emerytalnego (OFE) i zmarł przed
             przejściem na emeryturę lub pobierał świadczenie emerytalne nie dłużej niż 3 lata, wówczas
@@ -22,12 +22,12 @@ export default function Ofe() {
             niepewność wśród ubezpieczonych. Kluczowym momentem była nowelizacja przepisów z
             2014 roku, w wyniku której znaczna część aktywów zgromadzonych w OFE została
             przekazana do ZUS. Wielu Polaków do dziś żyje w przekonaniu, że środki te bezpowrotnie
-            przepadły na rzecz budżetu państwa. Rzeczywistość prawna wygląda jednak inaczej, a nasza
+            przepadły na rzecz budżetu państwa. Rzeczywistość prawna wygląda jednak inaczej, a moja
             Kancelaria skutecznie pomaga w odzyskaniu należnych świadczeń.
           </p>
           <div className="row">
             <div className="col">
-              <h3 className="header-with-line"><span>Gdzie trafiły pieniądze?</span></h3>
+              <h2 className="section-title">Gdzie trafiły pieniądze?</h2>
               <p>
                 Środki przetransferowane z OFE do ZUS nie trafiły do tzw. I filaru, lecz zostały zapisane na
                 specjalnym, indywidualnym <b>subkoncie ubezpieczonego w ZUS</b>. To fundamentalna różnica.
@@ -38,7 +38,7 @@ export default function Ofe() {
                 o&nbsp;możliwości wypłaty, a procedury biurokratyczne oraz niejasne terminy przedawnienia
                 często skutkują odmową wypłaty należnych pieniędzy.
               </p>
-              <h3 className="header-with-line"><span>Dlaczego warto działać?</span></h3>
+              <h2 className="section-title">Dlaczego warto działać?</h2>
               <p>
                 Środki z OFE przekazane na subkonto w ZUS to realny majątek, który wypracowali Twoi
                 bliscy. Często są to kwoty rzędu kilkudziesięciu tysięcy złotych, które niesłusznie pozostają
@@ -49,29 +49,29 @@ export default function Ofe() {
               </p>
             </div>
             <div className="col">
-              <h3 className="header-with-line"><span>Jak pomagamy?</span></h3>
+              <h2 className="section-title">Jak pomagam?</h2>
               <p>
-                Nasza Kancelaria specjalizuje się w sprawach z zakresu ubezpieczeń społecznych, ze
-                szczególnym uwzględnieniem zwrotu środków z OFE. Oferujemy kompleksową pomoc
+                Moja Kancelaria specjalizuje się w sprawach z zakresu ubezpieczeń społecznych, ze
+                szczególnym uwzględnieniem zwrotu środków z OFE. Oferuję kompleksową pomoc
                 prawną obejmującą:
-                <ol>
-                  <li><b>analizę prawną sytuacji:</b> Weryfikujemy stan subkonta w ZUS oraz historię
-                  przekazywania składek z OFE. Sprawdzamy, czy wszystkie środki zostały
+              </p>
+              <ol>
+                  <li><b>analizę prawną sytuacji:</b> Weryfikuję stan subkonta w ZUS oraz historię
+                  przekazywania składek z OFE. Sprawdzam, czy wszystkie środki zostały
                   prawidłowo zaewidencjonowane i zwaloryzowane.</li>
-                  <li><b>dochodzenie roszczeń:</b> Reprezentujemy spadkobierców i osoby uposażone w
+                  <li><b>dochodzenie roszczeń:</b> Reprezentuję spadkobierców i osoby uposażone w
                   procesie o wypłatę środków zgromadzonych na subkoncie zmarłego członka OFE.
-                  Pomagamy w kompletowaniu dokumentacji i składaniu wniosków o wypłatę tzw.
+                  Pomagam w kompletowaniu dokumentacji i składaniu wniosków o wypłatę tzw.
                   kwoty gwarantowanej.</li>
                   <li><b>reprezentację procesową:</b> W przypadku wydania przez ZUS decyzji odmownej,
-                  sporządzamy odpowiednie pisma procesowe oraz reprezentujemy Klienta na każdym
+                  sporządzam odpowiednie pisma procesowe oraz reprezentuję Klienta na każdym
                   etapie postępowania sądowego.</li>
                 </ol>
-              </p>
             </div>
           </div>
           <p>
             Z uwagi na znaczną liczbę warunków, które muszą być spełnione, aby wystąpić o wypłatę
-            środków, zachęcamy do kontaktu, w celu szczegółowego przeanalizowania Państwa sprawy.
+            środków, zachęcam do kontaktu, w celu szczegółowego przeanalizowania Państwa sprawy.
           </p>
         </div>
       </main>

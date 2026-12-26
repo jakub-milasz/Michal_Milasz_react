@@ -9,8 +9,8 @@ export default function PrivacyPolicy() {
 
   return (
     <main>
-      <div className="privacy-policy">
-        <h3>Polityka prywatności</h3>
+      <div className="page privacy-policy">
+        <h1>Polityka prywatności</h1>
         <p>
           Niniejsza Polityka Prywatności określa zasady przetwarzania i ochrony danych osobowych
           przekazywanych przez Użytkowników w związku z korzystaniem ze strony internetowej

@@ -1,33 +1,40 @@
-import { Link } from 'react-router-dom';
+import { useState } from 'react';
+import { Link, NavLink } from 'react-router-dom';
 import logo from '../img/stopka.webp';
 
 export default function Header() {
-  return (
-    <>
-      <nav className="navbar-container" aria-label="Menu główne">
-        <ul className="nav-menu">
-          <li className="nav-item"><Link to="/">STRONA GŁÓWNA</Link></li>
-          <li className="nav-item"><a href="#specjalizacje">SPECJALIZACJE</a></li>
-          <li className="nav-item"><Link to="/o-mnie">O MNIE</Link></li>
-          <li className="nav-item"><a href="#kontakt">KONTAKT</a></li>
-        </ul>
-      </nav>
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
 
-      <header className="hero-section">
-        <div className="hero-text-wrapper">
-          <div className="title-underline">
-            <h1 className="hero-title">Zaufanie. Doświadczenie. Skuteczność.</h1>
-            <div className="fading-gold-line"></div>
-          </div>
-          <p className="hero-subtitle">
-            Reprezentujemy Klientów z pełnym zaangażowaniem,<br />
-            oferując kompleksową pomoc prawną.
-          </p>
-        </div>
-        <div className="hero-logo-wrapper">
-          <img src={logo} alt="Kancelaria Adwokacka Michał Milasz" className="logo-img" width="770" height="324" />
-        </div>
-      </header>
-    </>
+  return (
+    <nav
+      className="navbar"
+      aria-label="Menu główne"
+      onKeyDown={(e) => e.key === 'Escape' && close()}
+    >
+      <div className="wrap navbar-inner">
+        <Link to="/" className="navbar-logo" onClick={close}>
+          <img src={logo} alt="Kancelaria Adwokacka Michał Milasz – strona główna" width="770" height="324" />
+        </Link>
+        <button
+          type="button"
+          className="nav-toggle"
+          aria-label={open ? 'Zamknij menu' : 'Otwórz menu'}
+          aria-expanded={open}
+          aria-controls="nav-menu"
+          onClick={() => setOpen(!open)}
+        >
+          <span></span>
+          <span></span>
+        </button>
+        <ul id="nav-menu" className={open ? 'nav-menu open' : 'nav-menu'}>
+          <li><NavLink to="/" end onClick={close}>Strona główna</NavLink></li>
+          <li><a href="#specjalizacje" onClick={close}>Specjalizacje</a></li>
+          <li><NavLink to="/o-mnie" onClick={close}>O mnie</NavLink></li>
+          <li><a href="#kontakt" onClick={close}>Kontakt</a></li>
+          <li><a href="tel:+48783273664" className="nav-phone" onClick={close}>783 273 664</a></li>
+        </ul>
+      </div>
+    </nav>
   );
 }
